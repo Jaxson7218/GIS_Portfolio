@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: page title shown in the browser tab and in link previews -->
+<title>Where Growth Meets Need: Oakland Focus Zones | Your Name</title>
+<meta name="description" content="A GIS suitability analysis showing where Oakland's housing growth overlaps with environmental and social risk.">
+<style>
+  :root {
+    --ink: #1d2327;
+    --muted: #5b6770;
+    --paper: #fbfaf7;
+    --panel: #ffffff;
+    --line: #e3e0d8;
+    --accent: #c2410c;      /* EDIT: main accent color (burnt orange = heat) */
+    --accent-2: #0f766e;    /* EDIT: secondary color (teal = water / transit) */
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  a { color: var(--accent-2); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Top navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,250,247,.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  nav .name { font-weight: 700; text-decoration: none; color: var(--ink); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--accent); }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* Hero */
+  header.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--accent); font-weight: 700; margin: 0 0 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 0 0 22px; font-weight: 700; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 0 30px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid var(--ink); color: var(--ink); }
+  .meta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; color: var(--muted); }
+  .meta b { display: block; color: var(--ink); font-size: 15px; }
+
+  /* Sections */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; margin: 0 0 18px; }
+  h3 { font-size: 19px; margin: 0 0 8px; }
+  .narrow { max-width: 720px; }
+  .question {
+    font-family: Georgia, serif; font-size: 23px; line-height: 1.45;
+    border-left: 4px solid var(--accent); padding: 4px 0 4px 22px; margin: 26px 0;
+  }
+
+  .grid { display: grid; gap: 20px; }
+  .grid.four { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
+
+  /* Figures: if an image file is missing, a dashed placeholder box shows instead */
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  figure.missing img { display: none; }
+  figure .ph { display: none; }
+  figure.missing .ph {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    aspect-ratio: 4 / 3; border: 2px dashed #c9c4b8; border-radius: 8px;
+    color: var(--muted); font-size: 14px; padding: 20px; background: #f3f1eb;
+  }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  figure.wide { margin: 30px 0; }
+  figure.wide.missing .ph { aspect-ratio: 16 / 9; }
+
+  ul.findings { padding-left: 20px; }
+  ul.findings li { margin-bottom: 12px; }
+
+  .callout { background: #fff4ec; border: 1px solid #f5d0b5; border-radius: 10px; padding: 26px; margin-top: 26px; }
+  .callout h3 { color: var(--accent); }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 46px; margin-bottom: 18px; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+  }
+
+  .app-embed { margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .app-embed iframe { width: 100%; height: 620px; border: 0; display: block; }
+
+  footer { padding: 48px 0 64px; color: var(--muted); font-size: 15px; }
+  footer .links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <!-- EDIT: your name -->
+    <a class="name" href="#top">Your Name</a>
+    <ul>
+      <li><a href="#question">Question</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#maps">Maps</a></li>
+      <li><a href="#recommendation">Recommendation</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">GIS Portfolio · Urban Planning</p>
+    <h1>Where Growth Meets Need: Oakland Focus Zones</h1>
+    <p class="lede">
+      Oakland's best places for new housing often sit on the same blocks as its worst heat, flood exposure,
+      and service gaps. This project maps where those overlap, so the city can tell apart places ready for
+      growth from places where growth needs safeguards first.
+    </p>
+    <div class="btns">
+      <!-- EDIT: paste your Experience Builder app link in place of the # -->
+      <a class="btn primary" href="#" target="_blank" rel="noopener">Explore the interactive app</a>
+      <a class="btn ghost" href="#maps">See the maps</a>
+    </div>
+    <div class="meta">
+      <!-- EDIT: these four facts -->
+      <div><b>Tools</b>ArcGIS Pro, ModelBuilder, Experience Builder</div>
+      <div><b>Indicators</b>14 combined into one score</div>
+      <div><b>Course</b>Advanced GIS for Urban Planning, SJSU</div>
+      <div><b>Date</b>Fall 2026</div>
+    </div>
+  </div>
+</header>
+
+<section id="question">
+  <div class="wrap narrow">
+    <h2>The planning question</h2>
+    <p>
+      Earlier assignments looked at Oakland one topic at a time: transit and service access, housing
+      development opportunity, and urban heat island risk. Each answered a narrow question. None showed
+      where new residents are likely to arrive and whether those places are safe, healthy, and well served.
+    </p>
+    <p class="question">
+      Where do Oakland's strongest housing growth opportunities overlap with its most significant
+      environmental and social risks, and how should that shape where the city focuses planning attention?
+    </p>
+    <p>
+      The working assumption: places with the most housing potential are the most likely to gain residents.
+      The map then asks which of those places already carry the heaviest burdens.
+    </p>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>Approach</h2>
+    <p class="narrow">Fourteen indicators across four planning topics were reclassified to a common scale and combined with weights in Raster Calculator to produce a single Focus Zone score.</p>
+    <div class="grid four" style="margin-top:28px">
+      <div class="card">
+        <span class="tag">Transportation</span>
+        <h3>Getting around</h3>
+        <p>Travel time to bus and BART, transit commuting, and households without a car.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Land use</span>
+        <h3>Room to grow</h3>
+        <p>Housing unit potential from Housing Element opportunity sites.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Climate resilience</span>
+        <h3>Hazard exposure</h3>
+        <p>Urban heat, wildfire hazard, and FEMA flood hazard.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Equity &amp; daily needs</span>
+        <h3>Existing burdens</h3>
+        <p>OakDOT equity priority scores, crime per capita, and access to groceries and schools.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="maps">
+  <div class="wrap">
+    <h2>Maps</h2>
+
+    <!-- EDIT: put your map exports in an "images" folder and match these file names -->
+    <figure class="wide">
+      <img src="images/focus-zones.png" alt="Map of Oakland Focus Zone scores" onerror="this.parentElement.classList.add('missing')">
+      <div class="ph">Add images/focus-zones.png<br>(your main Focus Zones map)</div>
+      <figcaption>Focus Zone scores. The highest need runs through Oakland's flatlands, from West Oakland to East Oakland.</figcaption>
+    </figure>
+
+    <div class="grid two">
+      <figure>
+        <img src="images/housing-hotspots.png" alt="Housing opportunity hotspots over Focus Zones" onerror="this.parentElement.classList.add('missing')">
+        <div class="ph">Add images/housing-hotspots.png</div>
+        <figcaption>Housing opportunity hotspots overlaid on Focus Zones.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sensitivity.png" alt="Sensitivity check map with equity-weighted scores" onerror="this.parentElement.classList.add('missing')">
+        <div class="ph">Add images/sensitivity.png</div>
+        <figcaption>Sensitivity check: weights shifted toward equity and daily needs.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/3d-downtown.png" alt="3D scene looking across Downtown Oakland" onerror="this.parentElement.classList.add('missing')">
+        <div class="ph">Add images/3d-downtown.png</div>
+        <figcaption>3D view across Downtown toward Alameda: building heights over the Focus Zone surface.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/3d-east-oakland.png" alt="3D scene looking across East Oakland" onerror="this.parentElement.classList.add('missing')">
+        <div class="ph">Add images/3d-east-oakland.png</div>
+        <figcaption>3D view across East Oakland.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap narrow">
+    <h2>What the analysis found</h2>
+    <ul class="findings">
+      <li><strong>Highest need:</strong> West Oakland and the port shoreline, Downtown and Jack London, and East Oakland from Fruitvale through the Coliseum and Elmhurst. These areas combine high equity priority, high heat, shoreline flood exposure, weaker grocery access, and higher crime per capita.</li>
+      <li><strong>Lowest need:</strong> the hills east of Highway 13, around Montclair and Skyline. Wildfire hazard peaks there, but cooler temperatures, lower equity priority, and better access keep the combined score down.</li>
+      <li><strong>Where growth meets need:</strong> housing hotspots cluster Downtown, around Lake Merritt, and along Broadway–Telegraph, with larger sites in East Oakland near Foothill Boulevard and San Leandro Street. The East Oakland and Downtown–Jack London sites fall in the "growth with safeguards" group.</li>
+      <!-- EDIT: add one line on what the sensitivity check showed -->
+    </ul>
+  </div>
+</section>
+
+<section id="recommendation">
+  <div class="wrap narrow">
+    <h2>Recommendation</h2>
+    <p>
+      East Oakland's flatlands corridor, along International Boulevard and San Leandro Street, is the city's
+      top priority for growth with safeguards, with Downtown and Jack London a close second.
+    </p>
+    <div class="callout">
+      <h3>Run a corridor study before approving major new density</h3>
+      <p style="margin:0">
+        Pair each large housing site with heat, flood, grocery, and anti-displacement measures, and shape the
+        plan with current residents. The aim is for new housing to arrive alongside the protections the
+        area already needs, not to add to existing harm.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <h2>Interactive app</h2>
+    <p class="narrow">Explore the layers yourself in the Experience Builder app.</p>
+    <!-- EDIT: to embed the app, replace the src below with your Experience Builder URL and delete the two comment markers around the div.
+    <div class="app-embed">
+      <iframe src="PASTE-EXPERIENCE-BUILDER-URL-HERE" title="Oakland Focus Zones interactive app" loading="lazy"></iframe>
+    </div>
+    -->
+    <p><a class="btn ghost" href="#" target="_blank" rel="noopener">Open the app in a new tab</a></p>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="wrap narrow">
+    <h2>Methods</h2>
+    <p>A ModelBuilder model documents the full scoring chain, so any weight can be changed and the model rerun.</p>
+    <ol class="steps">
+      <li><strong>Crime branch.</strong> CrimeWatch records split into personal, property, and society crimes, counted per tract with Spatial Join, and converted to per-capita rates.</li>
+      <li><strong>Tract branch.</strong> Equity priority, housing potential, crime risk, car-free households, and transit commuting converted to rasters and reclassified to 0–3.</li>
+      <li><strong>Parcel branch.</strong> Parcels scored for grocery, school, bus, and BART access, then rasterized.</li>
+      <li><strong>Combine.</strong> Raster Calculator applies the weights to produce the Focus Zones surface.</li>
+    </ol>
+    <figure class="wide">
+      <img src="images/modelbuilder.png" alt="ModelBuilder diagram of the Focus Zones workflow" onerror="this.parentElement.classList.add('missing')">
+      <div class="ph">Add images/modelbuilder.png</div>
+      <figcaption>ModelBuilder workflow.</figcaption>
+    </figure>
+    <!-- EDIT: data sources -->
+    <p><strong>Data:</strong> City of Oakland Open Data, OakDOT equity priority scores, Oakland Housing Element sites, Landsat land surface temperature, FEMA flood hazard, CAL FIRE hazard severity zones, USGS elevation, U.S. Census ACS.</p>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="wrap">
+    <!-- EDIT: a short line about you, and your links -->
+    <p><strong>Your Name</strong> · Urban planning student at San José State University, focused on GIS for equitable growth.</p>
+    <div class="links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
