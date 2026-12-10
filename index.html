@@ -87,6 +87,23 @@
   figure.wide { margin: 30px 0; }
   figure.wide.missing .ph { aspect-ratio: 16 / 9; }
 
+  figure a { display: block; }
+  figure a img:hover { box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+  h3.sub { font-family: Georgia, serif; font-size: 24px; margin: 56px 0 10px; }
+
+  /* Heat map switcher */
+  .switcher { margin-top: 18px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .tabs button {
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--muted);
+  }
+  .tabs button:hover { border-color: var(--ink); color: var(--ink); }
+  .tabs button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tabs.years button.on { background: var(--accent); border-color: var(--accent); }
+  .switcher figure { margin-top: 8px; }
+
   ul.findings { padding-left: 20px; }
   ul.findings li { margin-bottom: 12px; }
 
@@ -119,6 +136,7 @@
       <li><a href="#approach">Approach</a></li>
       <li><a href="#maps">Maps</a></li>
       <li><a href="#recommendation">Recommendation</a></li>
+      <li><a href="#app">App</a></li>
       <li><a href="#methods">Methods</a></li>
       <li><a href="#about">About</a></li>
     </ul>
@@ -136,7 +154,7 @@
     </p>
     <div class="btns">
       <!-- EDIT: paste your Experience Builder app link in place of the # -->
-      <a class="btn primary" href="https://experience.arcgis.com/experience/1e38d603afab4d8cb79450272a758773" target="_blank" rel="noopener">Explore the interactive app</a>
+      <a class="btn primary" href="https://experience.arcgis.com/experience/afadfedcde8842a5918dd1ca171d8f1c" target="_blank" rel="noopener">Explore the interactive app</a>
       <a class="btn ghost" href="#maps">See the maps</a>
     </div>
     <div class="meta">
@@ -201,37 +219,86 @@
   <div class="wrap">
     <h2>Maps</h2>
 
-    <!-- EDIT: put your map exports in an "images" folder and match these file names -->
+    <p class="narrow">Click any map to open it full size.</p>
+
+    <!-- Main map -->
     <figure class="wide">
-      <img src="images/focus-zones.png" alt="Map of Oakland Focus Zone scores" onerror="this.parentElement.classList.add('missing')">
-      <div class="ph">Add images/focus-zones.png<br>(your main Focus Zones map)</div>
-      <figcaption>Focus Zone scores. The highest need runs through Oakland's flatlands, from West Oakland to East Oakland.</figcaption>
+      <a href="images/main-focus-zones.jpg" target="_blank"><img src="images/main-focus-zones.jpg" alt="Map of Oakland Focus Zone scores with housing hotspots and 3D insets"></a>
+      <figcaption><strong>Focus Zones and housing hotspots.</strong> Combined environmental and social risk (purple = more need) with potential housing units as circles. The 3D insets look across Downtown toward Alameda and across East Oakland. The highest need runs through the flatlands, from West Oakland to East Oakland.</figcaption>
     </figure>
 
-    <div class="grid two">
+    <!-- Heat maps with a 2026 / 2050 switch -->
+    <h3 class="sub">Urban heat, today and in 2050</h3>
+    <p class="narrow">The heat index combines tree canopy, roads, surface temperature, zoning, water, impervious surfaces and vegetation. The 2050 version adds General Plan growth estimates and climate projections. Switch views and years to compare.</p>
+    <div class="switcher" id="heat">
+      <div class="tabs" role="tablist" aria-label="Map view">
+        <button class="on" data-view="citywide">Citywide</button>
+        <button data-view="planning-areas">Planning areas</button>
+        <button data-view="priority-tracts">Priority tracts</button>
+        <button data-view="neighborhoods">Neighborhood detail</button>
+      </div>
+      <div class="tabs years" role="tablist" aria-label="Year">
+        <button class="on" data-year="2026">2026</button>
+        <button data-year="2050">2050</button>
+      </div>
       <figure>
-        <img src="images/housing-hotspots.png" alt="Housing opportunity hotspots over Focus Zones" onerror="this.parentElement.classList.add('missing')">
-        <div class="ph">Add images/housing-hotspots.png</div>
-        <figcaption>Housing opportunity hotspots overlaid on Focus Zones.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/sensitivity.png" alt="Sensitivity check map with equity-weighted scores" onerror="this.parentElement.classList.add('missing')">
-        <div class="ph">Add images/sensitivity.png</div>
-        <figcaption>Sensitivity check: weights shifted toward equity and daily needs.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/3d-downtown.png" alt="3D scene looking across Downtown Oakland" onerror="this.parentElement.classList.add('missing')">
-        <div class="ph">Add images/3d-downtown.png</div>
-        <figcaption>3D view across Downtown toward Alameda: building heights over the Focus Zone surface.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/3d-east-oakland.png" alt="3D scene looking across East Oakland" onerror="this.parentElement.classList.add('missing')">
-        <div class="ph">Add images/3d-east-oakland.png</div>
-        <figcaption>3D view across East Oakland.</figcaption>
+        <a id="heat-link" href="images/uhi-2026-citywide.jpg" target="_blank"><img id="heat-img" src="images/uhi-2026-citywide.jpg" alt="Oakland urban heat island map"></a>
+        <figcaption id="heat-cap"></figcaption>
       </figure>
     </div>
+
+    <!-- Crime -->
+    <h3 class="sub">Crime per capita</h3>
+    <div class="grid two">
+      <figure>
+        <a href="images/crime-personal.jpg" target="_blank"><img src="images/crime-personal.jpg" alt="Personal crime per capita by tract in Oakland" loading="lazy"></a>
+        <figcaption><strong>Personal crime per capita.</strong> Highest around Downtown, West Oakland and Coliseum/Airport.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/crime-property.jpg" target="_blank"><img src="images/crime-property.jpg" alt="Property crime per capita by tract in Oakland" loading="lazy"></a>
+        <figcaption><strong>Property crime per capita.</strong> Concentrated Downtown and in Coliseum/Airport. Per-capita rates show where crime is out of proportion to population.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Transit -->
+    <h3 class="sub">Transit access</h3>
+    <figure class="wide" style="margin-top:0">
+      <a href="images/transit-downtown-commute.jpg" target="_blank"><img src="images/transit-downtown-commute.jpg" alt="Transit commute times from priority areas to Downtown Oakland" loading="lazy"></a>
+      <figcaption><strong>Transit commute to Downtown Oakland.</strong> Lines show transit time from each priority area center; shading shows households that commute by transit, and purple rings show walk time to BART. Priority area 4 in Central East Oakland stands out, with long commutes and many transit riders.</figcaption>
+    </figure>
   </div>
 </section>
+
+<script>
+  // Heat map switcher: picks the image from the chosen view + year
+  (function () {
+    var caps = {
+      'citywide': 'Heat index across the whole city. Hottest along the flatland corridors and Downtown; the hills and Lake Merritt stay coolest.',
+      'planning-areas': 'UHI risk score by planning area. The top score rises from 11.5 in 2026 to 13.0 in 2050.',
+      'priority-tracts': 'Heat index close-up with the 15 priority tracts outlined, from West Oakland to East Oakland.',
+      'neighborhoods': 'Neighborhood-level detail with labeled priority areas and roads.'
+    };
+    var view = 'citywide', year = '2026';
+    var box = document.getElementById('heat');
+    function show() {
+      var src = 'images/uhi-' + year + '-' + view + '.jpg';
+      document.getElementById('heat-img').src = src;
+      document.getElementById('heat-link').href = src;
+      document.getElementById('heat-cap').innerHTML = '<strong>' + year + ':</strong> ' + caps[view];
+    }
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var group = b.parentElement;
+        group.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        if (b.dataset.view) view = b.dataset.view;
+        if (b.dataset.year) year = b.dataset.year;
+        show();
+      });
+    });
+    show();
+  })();
+</script>
 
 <section id="findings">
   <div class="wrap narrow">
@@ -267,12 +334,11 @@
   <div class="wrap">
     <h2>Interactive app</h2>
     <p class="narrow">Explore the layers yourself in the Experience Builder app.</p>
-    <!-- EDIT: to embed the app, replace the src below with your Experience Builder URL and delete the two comment markers around the div.
+    <!-- EDIT: if you make a new Experience Builder app, paste its link here AND in the two buttons -->
     <div class="app-embed">
-      <iframe src="PASTE-EXPERIENCE-BUILDER-URL-HERE" title="Oakland Focus Zones interactive app" loading="lazy"></iframe>
+      <iframe src="https://experience.arcgis.com/experience/afadfedcde8842a5918dd1ca171d8f1c" title="Oakland Focus Zones interactive app" loading="lazy" allowfullscreen></iframe>
     </div>
-    -->
-    <p><a class="btn ghost" href="#" target="_blank" rel="noopener">Open the app in a new tab</a></p>
+    <p style="margin-top:16px"><a class="btn ghost" href="https://experience.arcgis.com/experience/afadfedcde8842a5918dd1ca171d8f1c" target="_blank" rel="noopener">Open the app full screen</a></p>
   </div>
 </section>
 
@@ -286,11 +352,12 @@
       <li><strong>Parcel branch.</strong> Parcels scored for grocery, school, bus, and BART access, then rasterized.</li>
       <li><strong>Combine.</strong> Raster Calculator applies the weights to produce the Focus Zones surface.</li>
     </ol>
+    <!-- EDIT: to show your ModelBuilder diagram, export it as images/modelbuilder.jpg and paste this back in:
     <figure class="wide">
-      <img src="images/modelbuilder.png" alt="ModelBuilder diagram of the Focus Zones workflow" onerror="this.parentElement.classList.add('missing')">
-      <div class="ph">Add images/modelbuilder.png</div>
+      <a href="images/modelbuilder.jpg" target="_blank"><img src="images/modelbuilder.jpg" alt="ModelBuilder diagram of the Focus Zones workflow"></a>
       <figcaption>ModelBuilder workflow.</figcaption>
     </figure>
+    -->
     <!-- EDIT: data sources -->
     <p><strong>Data:</strong> City of Oakland Open Data, OakDOT equity priority scores, Oakland Housing Element sites, Landsat land surface temperature, FEMA flood hazard, CAL FIRE hazard severity zones, USGS elevation, U.S. Census ACS.</p>
   </div>
@@ -299,7 +366,7 @@
 <footer id="about">
   <div class="wrap">
     <!-- EDIT: a short line about you, and your links -->
-    <p><strong>Your Name</strong> · Urban planning student at San José State University, focused on GIS for equitable growth.</p>
+    <p><strong>Jaxson Davis</strong> · Urban planning student at San José State University, focused on GIS for equitable growth.</p>
     <div class="links">
       <a href="mailto:you@example.com">Email</a>
       <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
