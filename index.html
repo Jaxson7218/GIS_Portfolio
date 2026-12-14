@@ -223,7 +223,7 @@
 
     <!-- Main map -->
     <figure class="wide">
-      <a href="images/main-focus-zones.jpg" target="_blank"><img src="images/main-focus-zones.jpg" alt="Map of Oakland Focus Zone scores with housing hotspots and 3D insets"></a>
+      <a href="main-focus-zones.jpg" target="_blank"><img src="main-focus-zones.jpg" alt="Map of Oakland Focus Zone scores with housing hotspots and 3D insets"></a>
       <figcaption><strong>Focus Zones and housing hotspots.</strong> Combined environmental and social risk (purple = more need) with potential housing units as circles. The 3D insets look across Downtown toward Alameda and across East Oakland. The highest need runs through the flatlands, from West Oakland to East Oakland.</figcaption>
     </figure>
 
@@ -242,7 +242,7 @@
         <button data-year="2050">2050</button>
       </div>
       <figure>
-        <a id="heat-link" href="images/uhi-2026-citywide.jpg" target="_blank"><img id="heat-img" src="images/uhi-2026-citywide.jpg" alt="Oakland urban heat island map"></a>
+        <a id="heat-link" href="uhi-2026-citywide.jpg" target="_blank"><img id="heat-img" src="uhi-2026-citywide.jpg" alt="Oakland urban heat island map"></a>
         <figcaption id="heat-cap"></figcaption>
       </figure>
     </div>
@@ -251,11 +251,11 @@
     <h3 class="sub">Crime per capita</h3>
     <div class="grid two">
       <figure>
-        <a href="images/crime-personal.jpg" target="_blank"><img src="images/crime-personal.jpg" alt="Personal crime per capita by tract in Oakland" loading="lazy"></a>
+        <a href="crime-personal.jpg" target="_blank"><img src="crime-personal.jpg" alt="Personal crime per capita by tract in Oakland" loading="lazy"></a>
         <figcaption><strong>Personal crime per capita.</strong> Highest around Downtown, West Oakland and Coliseum/Airport.</figcaption>
       </figure>
       <figure>
-        <a href="images/crime-property.jpg" target="_blank"><img src="images/crime-property.jpg" alt="Property crime per capita by tract in Oakland" loading="lazy"></a>
+        <a href="crime-property.jpg" target="_blank"><img src="crime-property.jpg" alt="Property crime per capita by tract in Oakland" loading="lazy"></a>
         <figcaption><strong>Property crime per capita.</strong> Concentrated Downtown and in Coliseum/Airport. Per-capita rates show where crime is out of proportion to population.</figcaption>
       </figure>
     </div>
@@ -263,7 +263,7 @@
     <!-- Transit -->
     <h3 class="sub">Transit access</h3>
     <figure class="wide" style="margin-top:0">
-      <a href="images/transit-downtown-commute.jpg" target="_blank"><img src="images/transit-downtown-commute.jpg" alt="Transit commute times from priority areas to Downtown Oakland" loading="lazy"></a>
+      <a href="transit-downtown-commute.jpg" target="_blank"><img src="transit-downtown-commute.jpg" alt="Transit commute times from priority areas to Downtown Oakland" loading="lazy"></a>
       <figcaption><strong>Transit commute to Downtown Oakland.</strong> Lines show transit time from each priority area center; shading shows households that commute by transit, and purple rings show walk time to BART. Priority area 4 in Central East Oakland stands out, with long commutes and many transit riders.</figcaption>
     </figure>
   </div>
@@ -281,7 +281,7 @@
     var view = 'citywide', year = '2026';
     var box = document.getElementById('heat');
     function show() {
-      var src = 'images/uhi-' + year + '-' + view + '.jpg';
+      var src = 'uhi-' + year + '-' + view + '.jpg';
       document.getElementById('heat-img').src = src;
       document.getElementById('heat-link').href = src;
       document.getElementById('heat-cap').innerHTML = '<strong>' + year + ':</strong> ' + caps[view];
@@ -352,9 +352,9 @@
       <li><strong>Parcel branch.</strong> Parcels scored for grocery, school, bus, and BART access, then rasterized.</li>
       <li><strong>Combine.</strong> Raster Calculator applies the weights to produce the Focus Zones surface.</li>
     </ol>
-    <!-- EDIT: to show your ModelBuilder diagram, export it as images/modelbuilder.jpg and paste this back in:
+    <!-- EDIT: to show your ModelBuilder diagram, export it as modelbuilder.jpg, upload it next to index.html, and paste this back in:
     <figure class="wide">
-      <a href="images/modelbuilder.jpg" target="_blank"><img src="images/modelbuilder.jpg" alt="ModelBuilder diagram of the Focus Zones workflow"></a>
+      <a href="modelbuilder.jpg" target="_blank"><img src="modelbuilder.jpg" alt="ModelBuilder diagram of the Focus Zones workflow"></a>
       <figcaption>ModelBuilder workflow.</figcaption>
     </figure>
     -->
